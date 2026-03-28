@@ -1,0 +1,55 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: elegant-docs-ingress
+  labels:
+    app: elegant-docs
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: "1m"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "30"
+spec:
+  ingressClassName: nginx
+  rules:
+    # Documentation portal — public-facing
+    - host: docs.your-domain.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: elegant-docs-site-svc
+                port:
+                  number: 80
+
+    # Webhook endpoint — must be reachable by GitHub/GitLab
+    - host: docs-hooks.your-domain.com
+      http:
+        paths:
+          - path: /webhook/
+            pathType: Prefix
+            backend:
+              service:
+                name: elegant-docs-webhook-svc
+                port:
+                  number: 8001
+          - path: /health
+            pathType: Exact
+            backend:
+              service:
+                name: elegant-docs-webhook-svc
+                port:
+                  number: 8001
+          - path: /status
+            pathType: Exact
+            backend:
+              service:
+                name: elegant-docs-webhook-svc
+                port:
+                  number: 8001
+  # Uncomment to enable TLS:
+  # tls:
+  #   - hosts:
+  #       - docs.your-domain.com
+  #       - docs-hooks.your-domain.com
+  #     secretName: elegant-docs-tls

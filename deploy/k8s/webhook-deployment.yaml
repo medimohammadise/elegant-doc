@@ -1,0 +1,77 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: elegant-docs-webhook
+  labels:
+    app: elegant-docs
+    component: webhook-receiver
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: elegant-docs
+      component: webhook-receiver
+  template:
+    metadata:
+      labels:
+        app: elegant-docs
+        component: webhook-receiver
+    spec:
+      containers:
+        - name: webhook-receiver
+          image: your-registry/elegant-docs:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8001
+              name: http
+          env:
+            - name: LOG_LEVEL
+              value: "INFO"
+            - name: WORK_DIR
+              value: "/repos"
+            - name: SITE_DIR
+              value: "/site"
+            - name: STATE_PATH
+              value: "/site/.portal-state.yaml"
+            - name: CONFIG_PATH
+              value: "/config/repos.yaml"
+          envFrom:
+            - secretRef:
+                name: elegant-docs-webhook-secrets
+          volumeMounts:
+            - name: site-volume
+              mountPath: /site
+            - name: repos-volume
+              mountPath: /repos
+            - name: config-volume
+              mountPath: /config
+              readOnly: true
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8001
+            initialDelaySeconds: 15
+            periodSeconds: 30
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8001
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 250m
+              memory: 256Mi
+            limits:
+              cpu: 1000m
+              memory: 1Gi
+      volumes:
+        - name: site-volume
+          persistentVolumeClaim:
+            claimName: elegant-docs-site-pvc
+        - name: repos-volume
+          emptyDir: {}
+        - name: config-volume
+          configMap:
+            name: elegant-docs-config

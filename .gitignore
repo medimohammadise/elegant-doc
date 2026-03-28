@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+.env
+.env.*
+*.egg-info/
+dist/
+build/
+*.egg
+
+# MkDocs build output
+site/
+
+# Cloned repository working directories (pulled at runtime)
+.repos/
+
+# Staged repo content inside docs/ (generated at build time)
+# Keep docs/.meta/ (the hand-written portal home page)
+docs/*/
+!docs/.meta/
+
+# Portal runtime state
+.portal-state.yaml
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Claude Code local settings (personal, not project config)
+.claude/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Kubernetes secrets (real values — never commit)
+deploy/k8s/secrets-values.yaml
+*.secret.yaml
+kubeconfig*
+*.key
+*.crt

@@ -1,0 +1,83 @@
+/* Search result repo attribution badges */
+
+.ed-search-badge {
+  display: inline-block;
+  padding: 0.1em 0.5em;
+  margin-right: 0.5em;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 3px;
+  background-color: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+  vertical-align: middle;
+  line-height: 1.6;
+}
+
+/* Distinct colours per repo — up to 8 repos get unique hues */
+.ed-search-badge:nth-of-type(1) { background-color: #5c6bc0; }
+.ed-search-badge[data-repo]:nth-of-type(2) { background-color: #26a69a; }
+.ed-search-badge[data-repo]:nth-of-type(3) { background-color: #ef5350; }
+.ed-search-badge[data-repo]:nth-of-type(4) { background-color: #ff7043; }
+.ed-search-badge[data-repo]:nth-of-type(5) { background-color: #ab47bc; }
+.ed-search-badge[data-repo]:nth-of-type(6) { background-color: #26c6da; }
+.ed-search-badge[data-repo]:nth-of-type(7) { background-color: #66bb6a; }
+.ed-search-badge[data-repo]:nth-of-type(8) { background-color: #8d6e63; }
+
+/* Accessible contrast for dark mode */
+[data-md-color-scheme="slate"] .ed-search-badge {
+  opacity: 0.9;
+}
+
+/* Breadcrumb styles */
+.ed-breadcrumbs {
+  margin-bottom: 1rem;
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+.ed-breadcrumbs ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2em;
+  padding: 0;
+  margin: 0;
+}
+
+.ed-breadcrumbs__item {
+  display: flex;
+  align-items: center;
+}
+
+.ed-breadcrumbs__separator {
+  margin: 0 0.25em;
+  color: var(--md-default-fg-color--light);
+}
+
+.ed-breadcrumbs__link {
+  color: var(--md-typeset-a-color);
+  text-decoration: none;
+}
+
+.ed-breadcrumbs__link:hover {
+  text-decoration: underline;
+}
+
+.ed-breadcrumbs__repo-badge {
+  display: inline-block;
+  padding: 0.1em 0.4em;
+  background: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+  border-radius: 3px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ed-breadcrumbs__item--current {
+  font-weight: 500;
+  color: var(--md-default-fg-color);
+}

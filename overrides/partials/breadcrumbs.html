@@ -1,0 +1,29 @@
+{% if repo_name %}
+<nav class="ed-breadcrumbs" aria-label="Repository breadcrumb">
+  <ol>
+    <li class="ed-breadcrumbs__item">
+      <a href="{{ config.site_url | default('/') }}" class="ed-breadcrumbs__link">
+        {{ config.site_name }}
+      </a>
+    </li>
+    <li class="ed-breadcrumbs__item ed-breadcrumbs__item--repo">
+      <span class="ed-breadcrumbs__separator" aria-hidden="true">›</span>
+      <span class="ed-breadcrumbs__repo-badge">{{ repo_name }}</span>
+    </li>
+    {% for nav_item in page.ancestors %}
+      <li class="ed-breadcrumbs__item">
+        <span class="ed-breadcrumbs__separator" aria-hidden="true">›</span>
+        {% if nav_item.url %}
+          <a href="{{ nav_item.url }}" class="ed-breadcrumbs__link">{{ nav_item.title }}</a>
+        {% else %}
+          <span>{{ nav_item.title }}</span>
+        {% endif %}
+      </li>
+    {% endfor %}
+    <li class="ed-breadcrumbs__item ed-breadcrumbs__item--current" aria-current="page">
+      <span class="ed-breadcrumbs__separator" aria-hidden="true">›</span>
+      {{ page.title }}
+    </li>
+  </ol>
+</nav>
+{% endif %}

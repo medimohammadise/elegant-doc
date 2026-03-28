@@ -1,0 +1,11 @@
+{% extends "partials/search-result.html" %}
+
+{% block result_meta %}
+  {% if result.location %}
+    {% set parts = result.location.split('/') %}
+    {% if parts | length > 1 %}
+      <span class="ed-search-badge" data-repo="{{ parts[0] }}">{{ parts[0] }}</span>
+    {% endif %}
+  {% endif %}
+  {{ super() }}
+{% endblock %}

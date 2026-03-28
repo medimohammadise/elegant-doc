@@ -1,0 +1,18 @@
+# Repository registry — add or remove repos here to control what the portal monitors.
+# The portal detects changes to this file and reloads without restart.
+#
+# Fields:
+#   name              - unique display name (lowercase, hyphens only)
+#   git_url           - remote Git URL (HTTPS or SSH)
+#   docs_path         - path within the repo where .md files live (default: ".")
+#   webhook_secret_env - env var name holding the webhook signing secret for this repo
+#   default_branch    - branch to track (default: "main")
+#   enabled           - set to false to pause monitoring without removing the entry
+
+repos:
+  - name: platform
+    git_url: https://github.com/medimohammadise/blitz-pay
+    docs_path: .
+    webhook_secret_env: WEBHOOK_SECRET_PLATFORM
+    default_branch: main
+    enabled: true

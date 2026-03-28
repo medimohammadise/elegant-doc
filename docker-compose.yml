@@ -1,0 +1,42 @@
+services:
+  # Webhook receiver + MkDocs builder
+  webhook-receiver:
+    build:
+      context: .
+      target: webhook-receiver
+    ports:
+      - "8001:8001"
+    volumes:
+      # Shared site volume — builder writes here, site-server reads here
+      - site-data:/site
+      # Mount repos.yaml for live reloading during development
+      - ./repos.yaml:/app/repos.yaml:ro
+      # Mount source for hot-reloading during development
+      - ./src:/app/src:ro
+    environment:
+      - LOG_LEVEL=INFO
+      - WORK_DIR=/repos
+      - SITE_DIR=/site
+      # Add your webhook secrets here for local dev (never commit real values)
+      - WEBHOOK_SECRET_PLATFORM=dev-secret-platform
+      - WEBHOOK_SECRET_SDK=dev-secret-sdk
+    depends_on: []
+    restart: unless-stopped
+
+  # Nginx static site server
+  site-server:
+    build:
+      context: .
+      target: site-server
+    ports:
+      - "8000:80"
+    volumes:
+      # Read the built site from the shared volume
+      - site-data:/site:ro
+    restart: unless-stopped
+    depends_on:
+      - webhook-receiver
+
+volumes:
+  site-data:
+    driver: local

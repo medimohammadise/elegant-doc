@@ -1,0 +1,35 @@
+# Internal ClusterIP for the webhook receiver
+apiVersion: v1
+kind: Service
+metadata:
+  name: elegant-docs-webhook-svc
+  labels:
+    app: elegant-docs
+    component: webhook-receiver
+spec:
+  type: ClusterIP
+  selector:
+    app: elegant-docs
+    component: webhook-receiver
+  ports:
+    - port: 8001
+      targetPort: 8001
+      name: http
+---
+# Internal ClusterIP for the site server
+apiVersion: v1
+kind: Service
+metadata:
+  name: elegant-docs-site-svc
+  labels:
+    app: elegant-docs
+    component: site-server
+spec:
+  type: ClusterIP
+  selector:
+    app: elegant-docs
+    component: site-server
+  ports:
+    - port: 80
+      targetPort: 80
+      name: http

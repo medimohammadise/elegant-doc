@@ -1,0 +1,188 @@
+/* ============================================================
+   Elegant Docs — Custom Theme Overrides
+   Built on MkDocs Material
+   ============================================================ */
+
+/* --- Custom font imports (via Google Fonts fallback in CSS) --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* --- Colour palette overrides --- */
+:root {
+  --ed-brand-primary: #4f46e5;       /* Indigo 600 */
+  --ed-brand-secondary: #7c3aed;     /* Violet 600 */
+  --ed-brand-accent: #06b6d4;        /* Cyan 500 */
+  --ed-surface: #f8fafc;
+  --ed-border: #e2e8f0;
+
+  /* Override Material primary colour tokens */
+  --md-primary-fg-color: var(--ed-brand-primary);
+  --md-accent-fg-color: var(--ed-brand-accent);
+}
+
+[data-md-color-scheme="slate"] {
+  --ed-surface: #1e1e2e;
+  --ed-border: #313244;
+  --md-hue: 240;
+}
+
+/* --- Typography --- */
+body {
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.md-typeset {
+  font-size: 0.9rem;
+  line-height: 1.75;
+}
+
+.md-typeset h1 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset h2, .md-typeset h3 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* --- Header --- */
+.md-header {
+  background: linear-gradient(
+    135deg,
+    var(--ed-brand-primary) 0%,
+    var(--ed-brand-secondary) 100%
+  );
+  box-shadow: 0 1px 12px rgba(79, 70, 229, 0.25);
+}
+
+.md-header__title {
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+}
+
+/* --- Navigation tabs --- */
+.md-tabs {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.md-tabs__link {
+  font-weight: 500;
+  opacity: 0.85;
+  transition: opacity 0.15s ease;
+}
+
+.md-tabs__link:hover,
+.md-tabs__link--active {
+  opacity: 1;
+}
+
+/* --- Sidebar --- */
+.md-nav__title {
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.md-nav__item--active > .md-nav__link {
+  font-weight: 600;
+  color: var(--ed-brand-primary);
+}
+
+/* --- Content area --- */
+.md-content {
+  max-width: 860px;
+}
+
+.md-typeset code {
+  font-size: 0.85em;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  background: var(--md-code-bg-color);
+}
+
+/* --- Admonitions --- */
+.md-typeset .admonition {
+  border-radius: 6px;
+}
+
+/* --- Tables --- */
+.md-typeset table:not([class]) {
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.md-typeset table:not([class]) th {
+  background: var(--ed-brand-primary);
+  color: white;
+  font-weight: 600;
+}
+
+/* --- Home page repo cards --- */
+.ed-repo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.ed-repo-card {
+  border: 1px solid var(--ed-border);
+  border-radius: 10px;
+  padding: 1.5rem;
+  background: var(--ed-surface);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.ed-repo-card:hover {
+  box-shadow: 0 4px 20px rgba(79, 70, 229, 0.15);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.ed-repo-card__name {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--ed-brand-primary);
+  margin-bottom: 0.25rem;
+}
+
+.ed-repo-card__meta {
+  font-size: 0.78rem;
+  opacity: 0.6;
+  margin-top: 0.5rem;
+}
+
+/* --- Responsive adjustments --- */
+@media screen and (max-width: 76.1875em) {
+  .md-content {
+    max-width: 100%;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .ed-repo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .md-typeset {
+    font-size: 0.875rem;
+  }
+}
+
+/* --- Footer --- */
+.md-footer {
+  background: var(--ed-brand-primary);
+}
+
+.md-footer-meta {
+  background: rgba(0, 0, 0, 0.2);
+}

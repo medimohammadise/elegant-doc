@@ -1,0 +1,39 @@
+# Git
+.git/
+.gitignore
+
+# Python cache
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# MkDocs output (built inside container)
+site/
+
+# Cloned repos (pulled at runtime)
+.repos/
+
+# Tests and dev tooling
+tests/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Docs (spec artifacts, not needed in image)
+specs/
+
+# Editor
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+.env.*
+*.secret.yaml
+deploy/k8s/secrets-values.yaml
